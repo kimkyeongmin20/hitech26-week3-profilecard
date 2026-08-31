@@ -7,8 +7,8 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    /* 에메랄드 블루 그라데이션 배경 */
-    background: linear-gradient(135deg, #0f766e, #042f2e);
+    /* 칙칙하지 않고 화사하며 청량한 에메랄드 블루 그라데이션 배경 */
+    background: linear-gradient(135deg, #06b6d4, #10b981, #059669);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -16,124 +16,135 @@ body {
     padding: 20px;
 }
 
-/* 프로필 카드 컨테이너 */
+/* 프로필 카드 컨테이너 (화사한 글래스모피즘 효과) */
 .profile-card {
-    background-color: #ffffff;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     width: 100%;
-    max-width: 360px;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    overflow: hidden;
+    max-width: 400px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    padding: 35px 20px;
     text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #ffffff;
 }
 
-.profile-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-}
-
-/* 상단 배경 영역 */
-.profile-header {
-    background: linear-gradient(135deg, #14b8a6, #0d9488);
-    height: 120px;
-    position: relative;
-}
-
-/* 원형 프로필 사진 */
-.profile-img {
+/* 프로필 상단 정보 */
+.profile-img-container {
     width: 100px;
     height: 100px;
+    margin: 0 auto 15px auto;
     border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid #ffffff;
-    position: absolute;
-    bottom: -50px;
-    left: 50%;
-    transform: translateX(-50%);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 3px;
+    background: linear-gradient(135deg, #ffffff, #a7f3d0);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* 카드 본문 영역 */
-.profile-body {
-    padding: 70px 25px 30px 25px;
+.profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .profile-name {
-    font-size: 1.5rem;
-    color: #1f2937;
-    margin-bottom: 10px;
+    font-size: 1.4rem;
     font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .profile-bio {
     font-size: 0.95rem;
-    color: #4b5563;
-    margin-bottom: 25px;
-    line-height: 1.5;
+    color: #f0fdf4;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    font-weight: 500;
 }
 
-/* SNS 아이콘 영역 */
-.social-links {
+/* 구분선 */
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 20px 0;
+}
+
+/* 링크 버튼 목록 영역 */
+.link-buttons {
     display: flex;
-    justify-content: center;
-    gap: 15px;
+    flex-direction: column;
+    gap: 12px;
     margin-bottom: 25px;
 }
 
-.social-icon {
+.link-btn {
     display: flex;
-    justify-content: center;
     align-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background-color: #f3f4f6;
-    color: #0d9488;
-    font-size: 1.2rem;
+    background-color: #ffffff;
+    color: #047857;
+    padding: 14px 20px;
+    border-radius: 30px;
     text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
 }
 
-.social-icon:hover {
-    background-color: #0d9488;
-    color: #ffffff;
+.link-btn i {
+    font-size: 1.1rem;
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+    color: #059669;
+}
+
+.link-btn:hover {
+    background-color: #f0fdf4;
     transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    color: #065f46;
 }
 
-/* 연락하기 버튼 */
-.contact-btn {
-    width: 100%;
-    padding: 12px;
-    background-color: #0d9488;
+/* 하단 SNS 아이콘 목록 */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-icons a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.3);
     color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+    border-radius: 50%;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
-.contact-btn:hover {
-    background-color: #0f766e;
+.social-icons a:hover {
+    background: #ffffff;
+    color: #059669;
+    transform: translateY(-3px);
 }
 
 /* 모바일 화면 최적화 미디어 쿼리 */
 @media (max-width: 480px) {
     .profile-card {
+        padding: 25px 15px;
         max-width: 100%;
     }
     
-    .profile-body {
-        padding: 60px 20px 25px 20px;
-    }
-    
-    .profile-name {
-        font-size: 1.35rem;
-    }
-    
-    .profile-bio {
+    .link-btn {
+        padding: 12px 18px;
         font-size: 0.9rem;
     }
 }

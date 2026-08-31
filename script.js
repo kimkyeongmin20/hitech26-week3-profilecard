@@ -1,9 +1,14 @@
-// DOM 요소가 완전히 로드된 후 실행
+// DOM 로드 완료 후 실행
 document.addEventListener('DOMContentLoaded', () => {
-    const contactBtn = document.getElementById('contact-btn');
+    const linkButtons = document.querySelectorAll('.link-btn');
 
-    // '연락하기' 버튼 클릭 시 이벤트 처리
-    contactBtn.addEventListener('click', () => {
-        alert('방문해 주셔서 감사합니다! 메일(kimkyeongmin20@example.com)로 문의해 주세요.');
+    linkButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            const href = button.getAttribute('href');
+            if (href.includes('your-blog-url') || href.includes('your-portfolio-url')) {
+                e.preventDefault();
+                alert('아직 등록되지 않은 링크입니다. 본인의 블로그/포트폴리오 주소로 변경해주세요!');
+            }
+        });
     });
 });
