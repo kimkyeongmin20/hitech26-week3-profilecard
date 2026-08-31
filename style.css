@@ -3,6 +3,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 body {
@@ -14,11 +15,38 @@ body {
     align-items: center;
     min-height: 100vh;
     padding: 20px;
+    position: relative;
 }
 
-/* 프로필 카드 컨테이너 (화사한 글래스모피즘 효과) */
+/* 우측 상단 다크/라이트모드 전환 버튼 스타일 */
+.theme-toggle-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.05);
+}
+
+/* 프로필 카드 컨테이너 (내부 그라데이션 적용) */
 .profile-card {
-    background: rgba(255, 255, 255, 0.25);
+    background: linear-gradient(145deg, rgba(20, 184, 166, 0.4), rgba(4, 120, 87, 0.5));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.4);
@@ -136,6 +164,60 @@ body {
     transform: translateY(-3px);
 }
 
+
+/* ==================== 다크모드 스타일 ==================== */
+body.dark-mode {
+    background: linear-gradient(135deg, #022c22, #064e3b, #021c17);
+}
+
+body.dark-mode .theme-toggle-btn {
+    background: rgba(0, 0, 0, 0.4);
+    color: #34d399;
+}
+
+body.dark-mode .profile-card {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.7), rgba(2, 44, 34, 0.6));
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .profile-name {
+    color: #f3f4f6;
+}
+
+body.dark-mode .profile-bio {
+    color: #9ca3af;
+}
+
+body.dark-mode .link-btn {
+    background-color: #064e3b;
+    color: #34d399;
+}
+
+body.dark-mode .link-btn i {
+    color: #34d399;
+}
+
+body.dark-mode .link-btn:hover {
+    background-color: #047857;
+    color: #ffffff;
+}
+
+body.dark-mode .link-btn:hover i {
+    color: #ffffff;
+}
+
+body.dark-mode .social-icons a {
+    background: rgba(6, 78, 59, 0.6);
+    color: #34d399;
+}
+
+body.dark-mode .social-icons a:hover {
+    background: #34d399;
+    color: #022c22;
+}
+
+
 /* 모바일 화면 최적화 미디어 쿼리 */
 @media (max-width: 480px) {
     .profile-card {
@@ -146,5 +228,12 @@ body {
     .link-btn {
         padding: 12px 18px;
         font-size: 0.9rem;
+    }
+
+    .theme-toggle-btn {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
     }
 }
